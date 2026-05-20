@@ -1,6 +1,7 @@
 package com.example.crud.controller;
 
 import com.example.crud.dto.UserAddDTO;
+import com.example.crud.dto.UserPageQueryDTO;
 import com.example.crud.dto.UserUpdateDTO;
 import com.example.crud.entity.User;
 import com.example.crud.result.PageResult;
@@ -9,6 +10,7 @@ import com.example.crud.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.ibatis.annotations.InsertProvider;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -64,13 +66,23 @@ public class UserController {
             return Result.error("用户不存在");
     }
 
-    @Operation(summary = "分页查询")
+    //普通分页查询
+    /*@Operation(summary = "分页查询")
     @GetMapping("/page")
     public Result<PageResult<User>> page(@RequestParam(defaultValue = "1") Integer Page,
                                          @RequestParam(defaultValue = "10") Integer pageSize)
     {
 
         PageResult<User> pageResult=userService.page(Page,pageSize);
+        return Result.success(pageResult);
+    }*/
+
+    @Operation(summary = "条件分页查询")
+    @GetMapping("/page")
+    public Result<PageResult<User>> page(@ParameterObject UserPageQueryDTO pageQueryDTO)
+    {
+        System.out.println("接收到的查询参数：" + pageQueryDTO);
+        PageResult<User> pageResult=userService.page(pageQueryDTO);
         return Result.success(pageResult);
     }
 }

@@ -1,6 +1,7 @@
 package com.example.crud.service;
 
 import com.example.crud.dto.UserAddDTO;
+import com.example.crud.dto.UserPageQueryDTO;
 import com.example.crud.dto.UserUpdateDTO;
 import com.example.crud.entity.User;
 import com.example.crud.result.PageResult;
@@ -23,6 +24,9 @@ public interface UserService {
     //根据id删除用户
     int deleteById(long id);
 
-    //分页查询
-    PageResult<User> page(Integer page,Integer pageSize);
+    //普通分页查询
+  /*  PageResult<User> page(Integer page,Integer pageSize);*/
+
+    //条件分页查询
+    PageResult<User> page(UserPageQueryDTO pageQueryDTO);
 }

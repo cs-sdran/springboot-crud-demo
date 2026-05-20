@@ -1,6 +1,7 @@
 package com.example.crud.mapper;
 
 
+import com.example.crud.dto.UserPageQueryDTO;
 import com.example.crud.entity.User;
 import org.apache.ibatis.annotations.*;
 
@@ -23,4 +24,6 @@ public interface UserMapper {
 
     @Delete("delete from user where id=#{id}")
     int deleteById(long id);
+
+    List<User> pageQuery(UserPageQueryDTO pageQueryDTO);
 }
